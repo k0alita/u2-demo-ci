@@ -13,16 +13,16 @@ const PORT = process.env.PORT || 3000;
 // --- MIDDLEWARES ---
 // Usamos 'morgan' con el formato 'combined' (estándar Apache).
 // Esto registrará automáticamente: IP, fecha, método, URL, estado, user-agent.
-//app.use(morgan('combined'));
+app.use(morgan('combined'));
 
 // --- RUTAS DE MONITORIZACIÓN (Criterio e) ---
-//app.get('/health', (req, res) => {
-//  res.json({
-//    status: 'UP',
-//    timestamp: new Date(),
-//    uptime: process.uptime() // Segundos que lleva encendido el servidor
-//  });
-//});
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'UP',
+    timestamp: new Date(),
+    uptime: process.uptime() // Segundos que lleva encendido el servidor
+  });
+});
 
 // Definimos una ruta "Home" (/)
 app.get('/', (req, res) => {
